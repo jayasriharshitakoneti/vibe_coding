@@ -1,0 +1,106 @@
+D:\DellG3\Harshi - Lappy OLD\Official\NEU\Courses\VibeCoding\Assignments\vibe_coding\Assignments\HW1\Challenge3\v1>node cache_ttl_lru.js
+Initial cache: {
+  size: 3,
+  maxSize: 5,
+  keys: [ 'user:1', 'user:2', 'user:3' ],
+  utilization: '60.0%'
+}
+Get user:1: { name: 'Alice', age: 30 }
+
+After adding user:6: {
+  size: 5,
+  maxSize: 5,
+  keys: [ 'user:1', 'user:3', 'user:4', 'user:5', 'user:6' ],
+  utilization: '100.0%'
+}
+User:2 still exists? false
+
+Serialized cache: {
+  "cache": [
+    [
+      "user:1",
+      {
+        "value": {
+          "name": "Alice",
+          "age": 30
+        },
+        "expiresAt": 1770003888864
+      }
+    ],
+    [
+      "user:3",
+      {
+        "value": {
+          "name": "Charlie",
+          "age": 35
+        },
+        "expiresAt": 1770003893864
+      }
+    ],
+    [
+      "user:4",
+      {
+        "value": {
+          "name": "Diana",
+          "age": 28
+        },
+        "expiresAt": 1770003888883
+      }
+    ],
+    [
+      "user:5",
+      {
+        "value": {
+          "name": "Eve",
+          "age": 32
+        },
+        "expiresAt": 1770003888883
+      }
+    ],
+    [
+      "user:6",
+      {
+        "value": {
+          "name": "Frank",
+          "age": 29
+        },
+        "expiresAt": 1770003888883
+      }
+    ]
+  ],
+  "accessOrder": [
+    [
+      "user:1",
+      1770003883883
+    ],
+    [
+      "user:3",
+      1770003883864
+    ],
+    [
+      "user:4",
+      1770003883883
+    ],
+    [
+      "user:5",
+      1770003883883
+    ],
+    [
+      "user:6",
+      1770003883884
+    ]
+  ],
+  "maxSize": 5,
+  "defaultTTL": 5000
+}
+Restored cache stats: {
+  size: 5,
+  maxSize: 5,
+  keys: [ 'user:1', 'user:3', 'user:4', 'user:5', 'user:6' ],
+  utilization: '100.0%'
+}
+
+After 6 seconds (TTL expired):
+User:1 still exists? false
+User:3 still exists? true
+Cache stats: { size: 1, maxSize: 5, keys: [ 'user:3' ], utilization: '20.0%' }

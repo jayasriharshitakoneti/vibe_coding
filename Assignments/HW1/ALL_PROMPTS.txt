@@ -1,0 +1,530 @@
+HW1: Prompt Engineering Battle - Engineered Prompts
+
+Student: Jaya Sriharshita Koneti
+Professor: John Alexis Guerra-Gomez
+
+================================================================================
+
+Challenge 1: Email Validation Function (Easy - 25%)
+
+--------------------------------------------------------------------------------
+Version 1: Basic Prompt
+
+Create a function that validates email addresses using regex. Include test cases in the same file.
+
+--------------------------------------------------------------------------------
+Version 2: Structured with Examples
+
+Create an email validation function in TypeScript.
+
+REQUIREMENTS:
+	Use regular expressions to validate email format
+	Support plus addressing like user+tag@example.com
+	Support subdomains like user@mail.company.co.uk
+	Include at least 10 test cases
+
+RETURN FORMAT:
+The function should return an object with two properties:
+	valid: boolean indicating if email is valid
+	message: string explaining the result
+
+EXAMPLES OF VALID EMAILS:
+1. simple@example.com
+2. user+newsletter@example.com
+3. first.last@company.co.uk
+4. user_name@example-site.com
+
+EXAMPLES OF INVALID EMAILS:
+1. @example.com (missing local part)
+2. user@ (missing domain)
+3. user name@example.com (contains space)
+4. user..name@example.com (consecutive dots)
+
+Please include comments explaining your regex pattern.
+Before you give me the code, I would like you to ask me these questions so I can think through the design and make decisions.
+
+--------------------------------------------------------------------------------
+Version 3: Advanced with Roleplay and Constraints
+
+ROLE: You are a senior software engineer at Google conducting a code review for a critical authentication system used by 2 billion users worldwide.
+
+CONTEXT: This email validator POC which uses TypeScript will be deployed in our signup flow. Invalid emails cost us millions in support tickets. False negatives (rejecting valid emails) cause user frustration and signup abandonment.
+
+YOUR MISSION: Write a bulletproof email validation function that balances strictness with usability.
+
+TECHNICAL REQUIREMENTS:
+
+DO (Must Have):
+1. Use RFC 5322 compliant regex (simplified version acceptable)
+2. Return detailed validation results: { isValid: boolean, reason: string, suggestions?: string }
+3. Handle these valid formats:
+   a. Basic: alice@example.com
+   b. Subdomains: bob@mail.corp.example.com
+   c. Plus addressing: carol+shopping@example.com
+   d. Dots in local: first.middle.last@example.com
+   e. Underscores/hyphens: user_name@my_company.com
+   f. Numbers: user123@example456.com
+4. Provide 15+ test cases organized by category (valid, invalid, edge cases)
+5. Add JSDoc with @param, @returns, @example tags
+6. Include performance notes in comments
+7. Write in TypeScript with proper type definitions
+8. Ensure NO TypeScript type errors
+
+DO NOT (Forbidden):
+1. Use external libraries (no validator.js, email validator, etc.)
+2. Return only boolean without explanation for UX
+3. Accept obviously invalid formats:
+   a. Multiple @ symbols: user@@example.com
+   b. Spaces anywhere: "user name"@example.com
+   c. Missing domain extension: user@domain
+   d. Starting/ending with dots: .user@example.com or user.@example.com
+   e. Consecutive dots: user..name@example.com
+4. Make regex so complex it is unmaintainable
+5. Leave any TypeScript type errors or warnings
+
+SPECIFIC EDGE CASES TO TEST:
+1. Empty string and null/undefined inputs
+2. Very long emails (254+ characters)
+3. International characters (emilie@example.com)
+4. IP address domains (user@[192.168.1.1])
+5. Multiple domain levels (user@a.b.c.d.example.com)
+
+BASED ON YOUR PREVIOUS QUESTIONS, HERE ARE MY ANSWERS:
+
+1. Input handling for null/undefined:
+   Return { valid: false, message: "Email is required" }
+   Accept parameter type as: string | null | undefined
+
+2. Return type specificity:
+   Use flexible free form string for the message property
+   This allows descriptive, user friendly error messages
+
+3. Additional metadata:
+   Keep it simple with just valid and message properties
+   Add optional suggestions property for helpful hints
+
+4. Strictness level:
+   Use PRACTICAL validation for common real world emails
+   Not overly strict RFC 5322, but covers standard business use cases
+
+5. Special characters:
+   DO support basic international characters (accented letters)
+   DO NOT support IP addresses as domains
+   Stick to practical email formats used in business
+
+6. Testing structure:
+   Use inline test execution with clear console output
+   Organize tests into categories: valid emails, invalid emails, edge cases
+   Each test should show: input, expected result, actual result, pass/fail
+
+TYPESCRIPT REQUIREMENTS:
+
+1. Define proper interface for validation result:
+   interface EmailValidationResult {
+     isValid: boolean;
+     reason: string;
+     suggestions?: string;
+   }
+
+2. Function signature must be:
+   function validateEmail(email: string | null | undefined): EmailValidationResult
+
+3. NO use of 'any' type anywhere
+4. NO TypeScript errors or warnings when compiled with strict mode
+5. Proper type guards for null/undefined checks
+
+SUCCESS CRITERIA:
+1. All 15+ test cases pass
+2. Regex is documented with explanation of each part
+3. Function handles null/undefined gracefully with proper TypeScript types
+4. Provides helpful error messages for common mistakes
+5. Code is readable by junior developers
+6. ZERO TypeScript compilation errors
+7. Works correctly when run with ts-node or compiled to JavaScript
+
+
+Here is the link of the conversation I had with Claude Web to solve this Challenge 1:
+https://claude.ai/share/4c76542a-a639-4174-93d1-69bc29d08e54
+
+================================================================================
+================================================================================
+
+Challenge 2: React Sortable/Filterable Data Table (Medium - 35%)
+
+--------------------------------------------------------------------------------
+Version 1: Basic Prompt
+
+Create a React component with a sortable data table that has filtering and pagination.
+
+Artifact Link for Version 1: https://claude.ai/artifacts/21986512-4cac-4153-a98d-b80685f01cf2
+
+--------------------------------------------------------------------------------
+Version 2: Feature-Focused with Artifact Request
+
+Create a React data table component as a Claude Artifact with the following features:
+
+CORE FEATURES:
+1. Sortable Columns - Click header to sort ascending/descending
+2. Text Filter - Search box that filters all columns in real-time
+3. Pagination - Navigate through pages with configurable page size
+
+TECHNICAL REQUIREMENTS:
+	Build as a React artifact (application/vnd.ant.react)
+	Use functional components with hooks
+	Use TypeScript for type safety
+	Include sample data in the artifact so it is immediately interactive
+	Make it visually appealing with proper styling
+
+SAMPLE DATA TO INCLUDE:
+	Create a dataset of at least 50 users with fields:
+		id (number)
+		name (string)
+		email (string)
+		age (number)
+		department (string)
+
+EXPECTED BEHAVIOR:
+	Clicking a column header cycles through: unsorted → ascending → descending
+	Filter input searches across ALL columns simultaneously
+	Pagination shows "Showing 1-10 of 50 entries"
+	Page size options: 10, 25, 50
+
+USER INTERFACE:
+	Clean, modern design
+	Clear visual indicators for sorting (arrows)
+	Responsive layout
+	Professional color scheme
+
+The artifact should be fully functional and demonstrate all features immediately.
+
+Artifact Link for Version 2: https://claude.ai/artifacts/2353e1f9-7301-4fbf-9839-a1e500129562
+
+Before you give me the code, I would like you to ask me these questions so I can think through the design and make decisions.
+
+--------------------------------------------------------------------------------
+Version 3: Final with Roleplay and Polish
+
+ROLE: You are a React developer building a component for a startup's admin dashboard. Your manager wants to see a working demo by end of day.
+
+TASK: Create a professional React data table artifact that works immediately.
+
+MUST HAVE FEATURES:
+1. Sorting: Click column headers to sort (show arrows for sort direction)
+2. Search: Filter across all columns in real time
+3. Pagination: Page through data with configurable size (10, 25, 50)
+4. Professional design: Should look like a real product, not a school project
+
+ARTIFACT TYPE: application/vnd.ant.react
+
+SAMPLE DATA:
+Generate 75 to 100 users with these fields:
+1. id (number)
+2. name (string)
+3. email (string)
+4. age (number)
+5. department (string): Engineering, Sales, Marketing, HR
+6. status (string): Active, Inactive
+
+DO:
+1. Make it look modern and professional
+2. Use Tailwind CSS for styling
+3. Add hover effects on rows
+4. Show "Showing X to Y of Z entries" text
+5. Use TypeScript with proper types
+6. Include sort indicators (up/down arrows)
+7. Make search case insensitive
+8. Reset to page 1 when searching
+9. Show "No results found" when search returns nothing
+10. Use React hooks (useState, useMemo, useCallback)
+11. Ensure NO TypeScript errors or warnings
+12. Make it mobile responsive
+
+DO NOT:
+1. Use external table libraries (no react table, ag grid, etc.)
+2. Make it look ugly or unprofessional
+3. Forget to handle empty search results
+4. Let sorting break when clicking multiple times
+5. Ignore mobile responsiveness
+6. Have any console errors or warnings
+7. Leave any TypeScript type errors
+
+DESIGN REQUIREMENTS:
+1. Clean, modern look with proper spacing and padding
+2. Blue primary color (#3B82F6) with gray backgrounds (#F3F4F6)
+3. Table should have borders and proper styling
+4. Buttons should look clickable with clear hover states
+5. Use zebra striping (alternating row colors) for better readability
+6. Professional typography and consistent spacing
+
+SORTING BEHAVIOR:
+1. First click on column header: sort ascending
+2. Second click on same column: sort descending
+3. Third click on same column: return to original unsorted order
+4. Show clear visual indicator of current sort state (up arrow, down arrow, or neutral)
+5. Only one column can be sorted at a time
+
+FILTERING BEHAVIOR:
+1. Single global search box at the top
+2. Search filters across ALL columns simultaneously
+3. Case insensitive search
+4. Real time filtering as user types
+5. Automatically reset to page 1 when filter changes
+6. Show count of filtered results
+
+PAGINATION REQUIREMENTS:
+1. Page size options: 10, 25, 50
+2. Default page size: 10
+3. Show page numbers with Previous and Next buttons
+4. Display up to 5 page number buttons at once
+5. Use ellipsis (...) for additional pages
+6. Disable Previous button on page 1
+7. Disable Next button on last page
+8. Show "Showing X to Y of Z entries" below the table
+
+EDGE CASES TO HANDLE:
+1. Empty search results: Show "No results found" message with option to clear search
+2. Last page with fewer items than page size: Display correctly without empty rows
+3. Very long text in cells: Truncate with ellipsis (...) after 30 characters
+4. Single page of data: Still show pagination controls but disable navigation
+5. Mobile view: Make table horizontally scrollable
+
+BASED ON YOUR PREVIOUS QUESTIONS, HERE ARE MY ANSWERS:
+
+Data & Content:
+1. Data type: User management data
+2. Columns: id, name, email, age, department, status
+3. Sample data: Generate 75 to 100 rows
+
+Sorting:
+1. All columns should be sortable
+2. Default state: Unsorted (original order)
+3. Visual distinction: Yes, highlight the sorted column header with different background
+
+Filtering:
+1. Single global search box that filters ALL columns
+2. Case insensitive filtering
+3. Search across all visible text in the table
+
+Pagination:
+1. Page size options: 10, 25, 50
+2. Default page size: 10
+3. Show 5 page number buttons with ellipsis for more
+
+Visual Design:
+1. Color scheme: Blue primary (#3B82F6) with gray backgrounds (#F3F4F6)
+2. Modern SaaS app style (like Stripe, Linear, or Vercel dashboards)
+3. Yes, use zebra striping (alternating row colors)
+4. Clean, minimalist but professional
+
+Additional Features:
+1. No row actions needed (no edit/delete buttons)
+2. Rows should have hover effect but not be clickable
+3. No export functionality needed
+4. Focus on core table functionality done extremely well
+
+TYPESCRIPT REQUIREMENTS:
+1. Define interface for User data type
+2. Define proper types for all props and state
+3. NO use of 'any' type
+4. All functions should have proper return types
+5. Zero TypeScript compilation errors
+
+SUCCESS CRITERIA:
+1. Renders immediately as a working artifact
+2. All sorting, filtering, and pagination work perfectly
+3. Looks professional and polished (impress the manager)
+4. Zero bugs or console errors
+5. Mobile responsive
+6. Clean, readable code
+7. Smooth user experience with all interactions
+
+Make it something I would be proud to show my manager. It should work perfectly on first try with no bugs.
+
+Artifact Link for Version 3: https://claude.ai/artifacts/e5144eaf-bd2f-484b-b0ea-d32e3ee3902f
+
+Here is the link of the conversation I had with Claude Web to solve this Challenge 2:
+https://claude.ai/share/0cb44b20-2329-4dd1-8d05-5fe59de6539a
+================================================================================
+================================================================================
+
+Challenge 3: Caching Layer with TTL & LRU (Hard - 40%)
+
+--------------------------------------------------------------------------------
+Version 1: Basic Prompt
+
+Create a caching layer with TTL, LRU eviction, and persistence to localStorage.
+
+--------------------------------------------------------------------------------
+Version 2: Algorithm-Focused
+
+Implement a caching system with three key features:
+
+FEATURE 1: Time-To-Live (TTL)
+	Each cache entry has an expiration time
+	Automatically remove expired entries
+	Support both global default TTL and per-entry TTL
+
+FEATURE 2: LRU Eviction (Least Recently Used)
+	When cache reaches max size, remove the least recently used item
+	Track access time for every get() operation
+	Most recently used items stay in cache longer
+
+FEATURE 3: Persistence
+	Save cache to localStorage (browser) or file system (Node.js)
+	Restore cache on initialization
+	Handle storage errors gracefully
+
+DATA STRUCTURES TO USE:
+	Map or Object for key-value storage
+	Track timestamps for each entry
+	Store: { value, expiresAt, lastAccessed }
+
+API METHODS NEEDED:
+	constructor(maxSize, defaultTTL)
+	get(key)
+	set(key, value, ttl?)
+	delete(key)
+	clear()
+	size()
+
+EXAMPLE USAGE:
+
+const cache = new Cache(100, 60000); // 100 items, 60 second default TTL
+cache.set('user:1', { name: 'Alice' }, 120000); // 2 minute TTL
+const user = cache.get('user:1'); // Returns { name: 'Alice' }
+// After 2 minutes:
+const expired = cache.get('user:1'); // Returns null
+
+EDGE CASES:
+	What happens when cache is full and you set() a new item?
+	How do you clean up expired items?
+	What if localStorage is full?
+
+Before you give me the code, I would like you to ask me these questions so I can think through the design and make decisions.
+
+--------------------------------------------------------------------------------
+Version 3: Interview Scenario with Clear Requirements
+
+ROLE: You are interviewing for a backend developer position. The interviewer asks you to design a caching system and explain your thinking.
+
+SCENARIO: "We have an API that gets hit 10,000 times per minute. Many requests are for the same data. We need a cache that survives server restarts and never uses too much memory. Design it."
+
+YOUR TASK: Implement a Cache class in TypeScript that handles this scenario.
+
+CORE FEATURES:
+1. LRU eviction: Remove least recently used items when cache is full
+2. TTL expiration: Items expire after configurable time
+3. Persistence: Save to localStorage and restore on startup
+
+API TO IMPLEMENT:
+
+class Cache {
+  constructor(maxSize: number, defaultTTL?: number)
+  get(key: string): any | null
+  set(key: string, value: any, ttl?: number): void
+  delete(key: string): boolean
+  clear(): void
+  size(): number
+  stats(): CacheStats
+}
+
+DATA STRUCTURE:
+Use doubly linked list (head = most recent, tail = least recent) plus Map for O(1) lookups
+
+DO:
+1. Make get() and set() O(1) time complexity
+2. Handle null/undefined keys gracefully (return error message)
+3. Track stats: hits, misses, evictions, hit rate
+4. Debounce storage writes (500ms delay)
+5. Check expiration on every get()
+6. Run background cleanup timer every 10 seconds
+7. Include 15+ test cases with clear pass/fail output
+8. Add comments explaining algorithm choices
+9. Use proper TypeScript types throughout
+
+DO NOT:
+1. Use any caching libraries
+2. Allow infinite cache size
+3. Skip localStorage quota error handling
+4. Have any TypeScript type errors
+5. Create memory leaks
+
+BASED ON YOUR PREVIOUS QUESTIONS, HERE ARE MY ANSWERS:
+
+Storage Strategy:
+1. Target browser environment with localStorage
+2. Auto persist on every change (debounced to 500ms)
+3. Storage failures: Log warning, continue in memory only mode
+
+TTL & Expiration:
+1. Lazy expiration: Remove when accessed via get()
+2. Background cleanup: Every 10 seconds
+3. Accessing expired item: Delete it and return null (no extension)
+
+LRU Eviction:
+1. set() on existing keys DOES update access time (move to head)
+2. When full: Clean expired items first, then evict LRU if still needed
+3. No eviction callbacks needed (keep it simple)
+
+Data Structure:
+1. Store: key, value, expiresAt, lastAccessed
+2. Track creation time for stats (optional but nice)
+3. Support null/undefined as valid cached values
+
+API Design:
+1. get() returns just the value (not metadata object)
+2. No peek() method needed
+3. No bulk operations needed
+
+Edge Cases:
+1. TTL of 0 or negative: Treat as immediately expired
+2. Infinite TTL: Use null as TTL parameter (never expires)
+3. Large objects: Catch QuotaExceededError, log warning, continue
+
+TYPESCRIPT REQUIREMENTS:
+1. Define interfaces: CacheEntry, CacheStats, CacheOptions
+2. No 'any' types except for cached values
+3. Proper null checks and type guards
+4. Zero compilation errors
+
+IMPLEMENTATION FLOW:
+
+get(key):
+  1. Check if exists and not expired
+  2. If expired: delete and return null
+  3. If valid: move to head, increment hits, return value
+
+set(key, value, ttl):
+  1. If exists: update value, move to head
+  2. If full: cleanup expired, then evict LRU
+  3. Add to head with expiration time
+  4. Debounce save to localStorage
+
+TEST CATEGORIES:
+1. Basic operations (set, get, delete, clear)
+2. LRU eviction when full
+3. TTL expiration after timeout
+4. Persistence (save and reload)
+5. Stats tracking accuracy
+6. Edge cases (null keys, quota exceeded, corrupted data)
+
+EXAMPLE USAGE:
+
+const cache = new Cache(100, 60000);
+cache.set('user:1', { name: 'Alice' });
+cache.get('user:1'); // { name: 'Alice' }
+setTimeout(() => cache.get('user:1'), 61000); // null (expired)
+cache.stats(); // { hits: 45, misses: 10, hitRate: 0.82, evictions: 5 }
+
+SUCCESS CRITERIA:
+1. All operations are O(1)
+2. All 15+ tests pass
+3. No TypeScript errors
+4. Handles all edge cases gracefully
+5. Code is well commented and readable
+
+Here is the link of the conversation I had with Claude Web to solve this Challenge 3:
+https://claude.ai/share/410d6cb2-d1fa-4730-8b32-25cb51ba02d3
+================================================================================
+================================================================================
+

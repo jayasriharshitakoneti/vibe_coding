@@ -1,0 +1,78 @@
+    return new TSError(diagnosticText, diagnosticCodes, diagnostics);
+           ^
+TSError: ⨯ Unable to compile TypeScript:
+email_validator.ts:131:3 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+131   console.log("Email Validation Test Results");
+      ~~~~~~~
+email_validator.ts:132:3 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+132   console.log("=".repeat(80));
+      ~~~~~~~
+email_validator.ts:143:7 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+143       console.log(`✓ Test ${index + 1} PASSED: ${testCase.description}`);
+          ~~~~~~~
+email_validator.ts:146:7 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+146       console.log(`✗ Test ${index + 1} FAILED: ${testCase.description}`);
+          ~~~~~~~
+email_validator.ts:149:5 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+149     console.log(`  Email: "${testCase.email}"`);
+        ~~~~~~~
+email_validator.ts:150:5 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+150     console.log(`  Result: ${result.valid} (expected ${testCase.expectedValid})`);
+        ~~~~~~~
+email_validator.ts:151:5 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+151     console.log(`  Message: ${result.message}`);
+        ~~~~~~~
+email_validator.ts:152:5 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+152     console.log("");
+        ~~~~~~~
+email_validator.ts:155:3 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+155   console.log("=".repeat(80));
+      ~~~~~~~
+email_validator.ts:156:3 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+156   console.log(`Total: ${testCases.length} tests | Passed: ${passed} | Failed: ${failed}`);
+      ~~~~~~~
+email_validator.ts:163:1 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+163 console.log("\nExample Usage:");
+    ~~~~~~~
+email_validator.ts:164:1 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+164 console.log("=".repeat(80));
+    ~~~~~~~
+email_validator.ts:173:3 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+173   console.log(`validateEmail("${email}")`);
+      ~~~~~~~
+email_validator.ts:174:3 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+174   console.log(`→ Valid: ${result.valid}, Message: ${result.message}\n`);
+      ~~~~~~~
+
+    at createTSError (D:\DellG3\Harshi - Lappy OLD\Official\NEU\Courses\VibeCoding\Assignments\vibe_coding\node_modules\ts-node\src\index.ts:859:12)
+    at reportTSError (D:\DellG3\Harshi - Lappy OLD\Official\NEU\Courses\VibeCoding\Assignments\vibe_coding\node_modules\ts-node\src\index.ts:863:19)
+    at getOutput (D:\DellG3\Harshi - Lappy OLD\Official\NEU\Courses\VibeCoding\Assignments\vibe_coding\node_modules\ts-node\src\index.ts:1077:36)
+    at Object.compile (D:\DellG3\Harshi - Lappy OLD\Official\NEU\Courses\VibeCoding\Assignments\vibe_coding\node_modules\ts-node\src\index.ts:1433:41)
+    at Module.m._compile (D:\DellG3\Harshi - Lappy OLD\Official\NEU\Courses\VibeCoding\Assignments\vibe_coding\node_modules\ts-node\src\index.ts:1617:30)
+    at node:internal/modules/cjs/loader:1895:10
+    at Object.require.extensions.<computed> [as .ts] (D:\DellG3\Harshi - Lappy OLD\Official\NEU\Courses\VibeCoding\Assignments\vibe_coding\node_modules\ts-node\src\index.ts:1621:12)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {
+  diagnosticCodes: [
+    2584, 2584, 2584,
+    2584, 2584, 2584,
+    2584, 2584, 2584,
+    2584, 2584, 2584,
+    2584, 2584
+  ]
+}

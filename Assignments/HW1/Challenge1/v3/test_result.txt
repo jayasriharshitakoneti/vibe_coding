@@ -1,0 +1,203 @@
+D:\DellG3\Harshi - Lappy OLD\Official\NEU\Courses\VibeCoding\Assignments\vibe_coding\Assignments\HW1\Challenge1\v3>npx ts-node email_validator.ts
+╔════════════════════════════════════════════════════════════════════════════╗
+║         GOOGLE AUTHENTICATION - EMAIL VALIDATOR TEST SUITE                 ║
+║         Production Deployment for 2 Billion Users                          ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+════════════════════════════════════════════════════════════════════════════════
+  VALID EMAILS (9 tests)
+════════════════════════════════════════════════════════════════════════════════
+
+✓ PASS | Basic valid email
+  Input: "alice@example.com"
+  Expected: true | Got: true
+  Reason: Email is valid
+
+✓ PASS | Multiple subdomains
+  Input: "bob@mail.corp.example.com"
+  Expected: true | Got: true
+  Reason: Email is valid
+
+✓ PASS | Plus addressing (email tagging)
+  Input: "carol+shopping@example.com"
+  Expected: true | Got: true
+  Reason: Email is valid
+
+✓ PASS | Dots in local part
+  Input: "first.middle.last@example.com"
+  Expected: true | Got: true
+  Reason: Email is valid
+
+✓ PASS | Underscore and hyphen
+  Input: "user_name@my-company.com"
+  Expected: true | Got: true
+  Reason: Email is valid
+
+✓ PASS | Numbers in username and domain
+  Input: "user123@example456.com"
+  Expected: true | Got: true
+  Reason: Email is valid
+
+✓ PASS | Percent sign in local part
+  Input: "test%user@example.com"
+  Expected: true | Got: true
+  Reason: Email is valid
+
+✓ PASS | Minimal valid email
+  Input: "a@b.co"
+  Expected: true | Got: true
+  Reason: Email is valid
+
+✓ PASS | International character (accented)
+  Input: "émilie@example.com"
+  Expected: true | Got: true
+  Reason: Email is valid
+
+
+════════════════════════════════════════════════════════════════════════════════
+  INVALID EMAILS (11 tests)
+════════════════════════════════════════════════════════════════════════════════
+
+✓ PASS | Multiple @ symbols
+  Input: "user@@example.com"
+  Expected: false | Got: false
+  Reason: Email cannot contain multiple @ symbols
+
+✓ PASS | Space in email
+  Input: "user name@example.com"
+  Expected: false | Got: false
+  Reason: Email cannot contain spaces
+  Suggestions: Remove any spaces from the email address
+
+✓ PASS | Missing TLD
+  Input: "user@domain"
+  Expected: false | Got: false
+  Reason: Missing top-level domain
+  Suggestions: Did you mean user@domain.com?
+
+✓ PASS | Starts with dot
+  Input: ".user@example.com"
+  Expected: false | Got: false
+  Reason: Username cannot start with a dot
+
+✓ PASS | Ends with dot before @
+  Input: "user.@example.com"
+  Expected: false | Got: false
+  Reason: Username cannot end with a dot
+
+✓ PASS | Consecutive dots
+  Input: "user..name@example.com"
+  Expected: false | Got: false
+  Reason: Username cannot contain consecutive dots
+
+✓ PASS | Missing local part
+  Input: "@example.com"
+  Expected: false | Got: false
+  Reason: Missing username before @ symbol
+  Suggestions: Format should be: username@domain.com
+
+✓ PASS | Missing domain
+  Input: "user@"
+  Expected: false | Got: false
+  Reason: Missing domain after @ symbol
+  Suggestions: Format should be: username@domain.com
+
+✓ PASS | No @ symbol
+  Input: "notanemail"
+  Expected: false | Got: false
+  Reason: Email must contain @ symbol
+  Suggestions: Format should be: username@domain.com
+
+✓ PASS | Domain starts with dot
+  Input: "user@.example.com"
+  Expected: false | Got: false
+  Reason: Domain cannot start with dot or hyphen
+
+✓ PASS | Consecutive dots in domain
+  Input: "user@example..com"
+  Expected: false | Got: false
+  Reason: Domain cannot contain consecutive dots
+
+
+════════════════════════════════════════════════════════════════════════════════
+  EDGE_CASE EMAILS (8 tests)
+════════════════════════════════════════════════════════════════════════════════
+
+✓ PASS | Null input
+  Input: null
+  Expected: false | Got: false
+  Reason: Email is required
+
+✓ PASS | Undefined input
+  Input: undefined
+  Expected: false | Got: false
+  Reason: Email is required
+
+✓ PASS | Empty string
+  Input: ""
+  Expected: false | Got: false
+  Reason: Email is required
+
+✓ PASS | Whitespace only
+  Input: "   "
+  Expected: false | Got: false
+  Reason: Email is required
+
+✓ PASS | Many subdomain levels
+  Input: "user@a.b.c.d.e.f.example.com"
+  Expected: true | Got: true
+  Reason: Email is valid
+
+✓ PASS | Local part at max length (64 chars)
+  Input: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+  Expected: true | Got: true
+  Reason: Email is valid
+
+✓ PASS | Email exceeds 254 character limit
+  Input: "user@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+  Expected: false | Got: false
+  Reason: Email exceeds maximum length of 254 characters
+
+✓ PASS | TLD too short (1 character)
+  Input: "user@example.c"
+  Expected: false | Got: false
+  Reason: Email format is invalid
+  Suggestions: Use format: username@domain.com
+
+════════════════════════════════════════════════════════════════════════════════
+  TEST SUMMARY
+════════════════════════════════════════════════════════════════════════════════
+  Total Tests: 28
+  ✓ Passed: 28 (100.0%)
+  ✗ Failed: 0 (0.0%)
+════════════════════════════════════════════════════════════════════════════════
+
+🎉 ALL TESTS PASSED! Ready for production deployment.
+
+
+════════════════════════════════════════════════════════════════════════════════
+  USAGE EXAMPLES
+════════════════════════════════════════════════════════════════════════════════
+
+validateEmail("john.doe@example.com")
+→ Valid: true
+→ Reason: Email is valid
+
+validateEmail("user+newsletter@company.co.uk")
+→ Valid: true
+→ Reason: Email is valid
+
+validateEmail("invalid@")
+→ Valid: false
+→ Reason: Missing domain after @ symbol
+→ Suggestions: Format should be: username@domain.com
+
+validateEmail(null)
+→ Valid: false
+→ Reason: Email is required
+
+validateEmail("user name@example.com")
+→ Valid: false
+→ Reason: Email cannot contain spaces
+→ Suggestions: Remove any spaces from the email address

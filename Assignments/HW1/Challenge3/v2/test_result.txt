@@ -1,0 +1,57 @@
+D:\DellG3\Harshi - Lappy OLD\Official\NEU\Courses\VibeCoding\Assignments\vibe_coding\Assignments\HW1\Challenge3\v2>node cache_ttl_lru.js
+=== CACHE SYSTEM DEMO ===
+
+1. BASIC SET/GET:
+Get user:1: { name: 'Alice', age: 30 }
+Get user:2: { name: 'Bob', age: 25 }
+Stats: {
+  size: 2,
+  maxSize: 5,
+  utilization: '40.0%',
+  avgTTL: 4999,
+  oldestEntry: 1770004222083
+}
+
+2. CUSTOM TTL:
+Set user:3 with 10s TTL
+
+3. CACHE FULL - LRU EVICTION:
+Cache is now full (5/5 items)
+Keys: [ 'user:1', 'user:2', 'user:3', 'user:4', 'user:5' ]
+Accessed user:1 (now most recently used)
+[Cache] Evicted LRU item: user:2
+Added user:6. User:2 evicted (LRU)
+Keys: [ 'user:1', 'user:3', 'user:4', 'user:5', 'user:6' ]
+User:2 exists? false
+
+4. TTL EXPIRATION TEST:
+
+5. EDGE CASES:
+Get non-existent key: null
+Delete user:4: true
+Size after delete: 4
+
+=== DEMO COMPLETE ===
+Watch console for TTL expiration updates...
+
+--- After 6 seconds ---
+User:1 (5s TTL) exists? false
+User:3 (10s TTL) exists? true
+Stats: {
+  size: 1,
+  maxSize: 5,
+  utilization: '20.0%',
+  avgTTL: 3977,
+  oldestEntry: 1770004228108
+}
+
+--- After 11 seconds ---
+User:3 (10s TTL) exists? false
+Final stats: {
+  size: 0,
+  maxSize: 5,
+  utilization: '0.0%',
+  avgTTL: 0,
+  oldestEntry: null
+}
+All keys: []

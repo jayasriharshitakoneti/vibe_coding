@@ -1,0 +1,36 @@
+D:\DellG3\Harshi - Lappy OLD\Official\NEU\Courses\VibeCoding\Assignments\vibe_coding\Assignments\HW1\Challenge3\v3>node cache_ttl_lru.js
+=== CACHE TEST SUITE ===
+
+✅ PASS: Basic set and get
+✅ PASS: Get non-existent key returns null
+✅ PASS: Delete removes entry
+✅ PASS: Clear removes all entries
+✅ PASS: LRU eviction when cache is full
+✅ PASS: Update existing key moves to head
+[Cache] Invalid key: null or undefined
+[Cache] Invalid key: null or undefined
+✅ PASS: Null/undefined keys handled gracefully
+✅ PASS: Null and undefined as valid cached values
+✅ PASS: Stats tracking - hits and misses
+✅ PASS: Stats tracking - evictions
+✅ PASS: Zero or negative TTL (immediately expired)
+✅ PASS: Infinite TTL (null)
+✅ PASS: Size accuracy
+✅ PASS: Complex object storage
+✅ PASS: Multiple updates to same key
+[Cache] Restored 1 entries from storage
+✅ PASS: Persistence - save and restore
+⏳ Running async TTL expiration test...
+
+⏳ Waiting for async tests to complete...
+
+✅ PASS: TTL expiration (async)
+⏳ Running async background cleanup test...
+[Cache] Restored 0 entries from storage
+✅ PASS: Background cleanup (async)
+
+=== TEST RESULTS ===
+Passed: 18
+Failed: 0
+Total: 18
+Success Rate: 100%

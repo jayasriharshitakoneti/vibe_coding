@@ -1,0 +1,28 @@
+/Assignments/vibe_coding/Assignments/HW1/Challenge1/email_validator.py"
+Running Email Validator Tests
+========================================
+✓ PASS: validate_email('user@example.com') = True (expected True)
+✓ PASS: validate_email('john.doe@company.co.uk') = True (expected True)
+✓ PASS: validate_email('test+tag@domain.org') = True (expected True)
+✓ PASS: validate_email('user_name@test-domain.com') = True (expected True)
+✓ PASS: validate_email('123@example.com') = True (expected True)
+✓ PASS: validate_email('a@b.co') = True (expected True)
+✓ PASS: validate_email('first.last@sub.domain.com') = True (expected True)
+✓ PASS: validate_email('') = False (expected False)
+✓ PASS: validate_email('notanemail') = False (expected False)
+✓ PASS: validate_email('@example.com') = False (expected False)
+✓ PASS: validate_email('user@') = False (expected False)
+✓ PASS: validate_email('user@domain') = False (expected False)
+✓ PASS: validate_email('user @example.com') = False (expected False)
+✓ PASS: validate_email('user@exam ple.com') = False (expected False)
+✗ FAIL: validate_email('user..name@example.com') = True (expected False)
+✓ PASS: validate_email('user@.com') = False (expected False)
+✗ FAIL: validate_email('.user@example.com') = True (expected False)
+✗ FAIL: validate_email('user.@example.com') = True (expected False)
+✗ FAIL: validate_email('user@example..com') = True (expected False)
+✓ PASS: validate_email('user name@example.com') = False (expected False)
+✓ PASS: validate_email(None) = False (expected False)
+✓ PASS: validate_email(123) = False (expected False)
+
+========================================
+Results: 18 passed, 4 failed out of 22 tests
